@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waypoint · Release recovery</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path fill="currentColor" d="M0 2h9l7 16 4-9 5 10-5 11h-8zM20 2h9l4 9 3-9h8L33 30z"/></svg>Waypoint</div><span class="tag">Workflow lab</span>
+<button id="guide" aria-label="How recovery works"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>How recovery works</button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>New experiment</button></header>
+<main>
+<div class="grid">
+<section class="yard">
+<div class="intro"><h1>Release pipeline</h1><p>Stop the worker. Retry the write. Can one approval ship twice?</p></div>
+<div id="scene"><svg viewBox="0 0 940 450" id="city" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="stations"></div></div>
+<div class="key"><span>Completed</span><span>Active</span><span>Pending</span><button id="motion" aria-label="Pause motion"><i></i></button></div>
+</section>
+<section id="control">
+<div class="eyebrow"><i></i> Local simulation</div><h2 id="badge"></h2>
+<p id="desc" role="status"></p>
+<div class="settings">
+<label for="fault">Stop the worker</label>
+<select id="fault"><option value="after">After write, before checkpoint</option><option value="before">Before tool write</option><option value="saved">After checkpoint</option><option value="none">No interruption</option></select>
+<label class="check"><input type="checkbox" id="safe" checked> Reuse the same request key</label>
+</div>
+<div class="buttons"><button id="go">Assess model</button><button id="deny">Decline</button></div>
+</section>
+<section class="trace"><div class="row"><h2>Event journal</h2><small>RUN &nbsp;<span id="runid"></span></small></div><ol id="events"></ol></section>
+<section class="ledger"><h2>Release register</h2><div class="stats"><div><b id="attempts"></b>Write attempts</div><div><b id="count"></b>Releases</div></div><div id="receipts"></div></section>
+<section class="trials"><div class="row"><h2>Coil benchmark</h2><small>Q5750</small></div>
+<div class="stats"><div><b id="pairs"></b>Paired games</div><div><b id="gain"></b>Apples / game vs random</div></div>
+<svg viewBox="0 0 400 52" preserveAspectRatio="none" id="results" role="img" aria-label="Score gain for each paired start"></svg></section>
+</div>
+<footer>This experiment writes only to this tab. Closing the tab clears its journal and receipts.</footer>
+</main>
+<dialog id="detail"><form method="dialog"><button>Close</button></form><small></small><h2></h2><p></p></dialog>
+<dialog id="help"><button id="close">Close</button><h2>What can fail?</h2><p>A worker checks whether Coil beats a random player on at least 180 of 200 starts with a positive mean gain. Only your approval permits the write.</p><p>With the default interruption, the register has a receipt but the worker dies before saving the result. Refresh the page, then resume. The new worker repeats the request. A stable key lets the tool return the original receipt.</p><p>Try a new experiment without key reuse. A blind retry records two releases. In production the tool would need an atomic uniqueness constraint. This lab has one writer and tab-scoped storage.</p></dialog>
+<script type="module" src="app.mjs"></script></body></html>
